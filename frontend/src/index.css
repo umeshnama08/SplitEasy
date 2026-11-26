@@ -1,0 +1,120 @@
+:root {
+  --bg: #f3f5f4;
+  --surface: #fff;
+  --text: #1c2321;
+  --muted: #5b6763;
+  --border: #cfd8d4;
+  --accent: #0f766e;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Full width on phones, a centred card on larger screens. */
+.card {
+  width: 100%;
+  max-width: 400px;
+  margin: 24px auto;
+  padding: 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* 16px text stops iOS from zooming in when an input is focused. */
+input,
+button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+input {
+  border: 1px solid var(--border);
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.alert {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 8px;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.switch,
+.loading {
+  margin: 20px 0 0;
+  text-align: center;
+  color: var(--muted);
+}

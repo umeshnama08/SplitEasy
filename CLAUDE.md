@@ -32,6 +32,10 @@ uvicorn app.main:app --reload                        # http://localhost:8000/doc
 
 Folders in `backend/app/`: `models/`, `schemas/`, `routers/`, `services/`, `core/`.
 
+Tests (from `/backend`, with the database running): `pytest`. They use a separate `spliteasy_test` database.
+
+Protect a route with `current_user: User = Depends(get_current_user)` from `app/core/security.py`.
+
 Migrations (from `/backend`):
 
 ```bash
@@ -41,6 +45,19 @@ alembic downgrade -1                              # undo the last one
 ```
 
 New models must be imported in `app/models/__init__.py`, or Alembic won't see them.
+
+## Frontend
+
+Run from `/frontend` (JavaScript, plain CSS):
+
+```bash
+npm install
+cp .env.example .env      # first time only; VITE_API_URL is the backend's address
+npm run dev               # http://localhost:5173 (the only origin CORS allows)
+npm run lint
+```
+
+Make API calls through `src/api/client.js` (it adds the token), and get the user from `useAuth()`.
 
 ## Local database
 

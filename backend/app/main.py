@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.routers import auth
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +22,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],  # includes the Authorization header used for JWT
 )
+
+app.include_router(auth.router)
 
 
 # The decorator registers the function as a route, like Route::get() in Laravel.
